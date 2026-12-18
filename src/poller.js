@@ -63,6 +63,11 @@ class Poller {
           this.onUnauthorized();
           break;
         }
+        if (e instanceof client.UpdateRequired) {
+          this.onState("update");
+          await new Promise((r) => setTimeout(r, 60000));       // too old for Saveur: wait for the person to update
+          continue;
+        }
         await new Promise((r) => setTimeout(r, 3000));         // no connection: try again shortly
       }
     }

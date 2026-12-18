@@ -10,7 +10,7 @@
   "scripts": {
     "start": "electron .",
     "sync-scripts": "node scripts/sync-scripts.js",
-    "test": "node --test test/",
+    "test": "node --test",
     "dist": "npm run sync-scripts && electron-builder",
     "dist:mac": "npm run sync-scripts && electron-builder --mac",
     "dist:win": "npm run sync-scripts && electron-builder --win"

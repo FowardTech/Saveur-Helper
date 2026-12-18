@@ -42,7 +42,7 @@ test("the poller refuses unknown commands, needs begin first, and reports every 
   const sent = [];
   const clientPath = require.resolve("../src/client");
   require.cache[clientPath] = { id: clientPath, filename: clientPath, loaded: true, exports: {
-    Unauthorized: class extends Error {}, next: async () => null, event: async () => null, file: async () => Buffer.from("x"),
+    Unauthorized: class extends Error {}, UpdateRequired: class extends Error {}, next: async () => null, event: async () => null, file: async () => Buffer.from("x"),
     result: async (_t, id, ok, data, error) => { sent.push({ id, ok, data, error }); },
   } };
   delete require.cache[require.resolve("../src/poller")];        // (loaded by an earlier test with the real client)

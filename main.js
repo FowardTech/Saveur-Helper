@@ -12,7 +12,7 @@ if (!app.requestSingleInstanceLock()) app.quit();
 let tray = null, pairWin = null, poller = null, state = "off";
 const LABELS = {
   off: "Not connected", waiting: "Connected. Waiting for applications", working: "Working on an application…",
-  attention: "Waiting for you in Chrome", no_chrome: "Google Chrome isn't installed",
+  attention: "Waiting for you in Chrome", update: "Please update Saveur Helper", no_chrome: "Google Chrome isn't installed",
 };
 
 function icon() {

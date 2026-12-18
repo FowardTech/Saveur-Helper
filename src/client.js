@@ -2,6 +2,7 @@
 const { API_BASE } = require("./config");
 
 class Unauthorized extends Error {}
+class UpdateRequired extends Error {}
 
 async function request(path, { token, method = "POST", body, signal, raw } = {}) {
   const res = await fetch(API_BASE + path, {
@@ -11,6 +12,7 @@ async function request(path, { token, method = "POST", body, signal, raw } = {})
     signal,
   });
   if (res.status === 401) throw new Unauthorized("not connected");
+  if (res.status === 426) throw new UpdateRequired("update required");
   if (res.status === 204) return null;
   if (raw) return res;
   const data = await res.json().catch(() => ({}));
@@ -20,6 +22,7 @@ async function request(path, { token, method = "POST", body, signal, raw } = {})
 
 module.exports = {
   Unauthorized,
+  UpdateRequired,
   claim: (code, info) => request("/api/v1/helper/claim", { body: { code, ...info } }),
   next: (token, version, signal) => request("/api/v1/helper/next", { token, body: { version }, signal }),
   result: (token, id, ok, data, error) => request("/api/v1/helper/result", { token, body: { id, ok, data, error } }),
