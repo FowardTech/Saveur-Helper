@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Connect Saveur Helper</title>
+<style>
+  body { font: 14px system-ui, sans-serif; margin: 0; padding: 28px; color: #1f2937; }
+  h1 { font-size: 18px; margin: 0 0 6px; }
+  p { margin: 0 0 16px; color: #4b5563; line-height: 1.45; }
+  input { width: 100%; box-sizing: border-box; font: 600 22px ui-monospace, monospace; letter-spacing: 3px; text-align: center; text-transform: uppercase; padding: 10px; border: 1px solid #d1d5db; border-radius: 10px; }
+  button { margin-top: 14px; width: 100%; padding: 11px; font: 600 14px system-ui; border-radius: 10px; border: 1px solid #2563eb; background: #eff6ff; color: #2563eb; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  #err { color: #b91c1c; margin-top: 10px; min-height: 18px; }
+</style>
+</head>
+<body>
+  <h1>Connect to Saveur</h1>
+  <p>In Saveur, open Smart Apply &gt; Where applications run &gt; My computer, press <b>Get a code</b>, and type it here.</p>
+  <input id="code" maxlength="9" placeholder="ABCD-1234" autofocus>
+  <button id="go">Connect</button>
+  <div id="err" role="alert"></div>
+<script>
+  const code = document.getElementById("code"), go = document.getElementById("go"), err = document.getElementById("err");
+  async function connect() {
+    go.disabled = true; err.textContent = "";
+    const r = await window.helper.pair(code.value);
+    if (!r.ok) { err.textContent = r.error; go.disabled = false; }
+  }
+  go.addEventListener("click", connect);
+  code.addEventListener("keydown", (e) => { if (e.key === "Enter") connect(); });
+</script>
+</body>
+</html>

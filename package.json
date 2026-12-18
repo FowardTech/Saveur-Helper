@@ -1,0 +1,34 @@
+{
+  "name": "saveur-helper",
+  "productName": "Saveur Helper",
+  "version": "1.0.0",
+  "description": "Runs Saveur Smart Apply in your own Chrome, on your own computer.",
+  "main": "main.js",
+  "author": "Saveur",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "sync-scripts": "node scripts/sync-scripts.js",
+    "test": "node --test test/",
+    "dist": "npm run sync-scripts && electron-builder",
+    "dist:mac": "npm run sync-scripts && electron-builder --mac",
+    "dist:win": "npm run sync-scripts && electron-builder --win"
+  },
+  "dependencies": {
+    "playwright-core": "^1.48.0"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.saveur.helper",
+    "productName": "Saveur Helper",
+    "files": ["main.js", "src/**", "renderer/**", "scripts/*.js", "build/icon.png", "package.json"],
+    "mac": { "category": "public.app-category.productivity", "target": ["dmg", "zip"], "hardenedRuntime": true },
+    "win": { "target": ["nsis"] },
+    "linux": { "target": ["AppImage"], "category": "Utility" },
+    "nsis": { "oneClick": true, "perMachine": false }
+  }
+}
